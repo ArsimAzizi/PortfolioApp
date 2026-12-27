@@ -1,0 +1,94 @@
+@model ShellViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.Title</title>
+    @if (Model.Description.Length > 0)
+    {
+        <meta name="description" content="@Model.Description" />
+        <meta property="og:description" content="@Model.Description" />
+    }
+    <meta property="og:title" content="@Model.Title" />
+    <meta property="og:type" content="website" />
+    @if (Model.CanonicalUrl is not null)
+    {
+        <link rel="canonical" href="@Model.CanonicalUrl" />
+        <meta property="og:url" content="@Model.CanonicalUrl" />
+    }
+    @if (Model.ImageUrl is not null)
+    {
+        <meta property="og:image" content="@Model.ImageUrl" />
+        <meta name="twitter:card" content="summary_large_image" />
+    }
+    @if (Model.HideFromSearch)
+    {
+        <meta name="robots" content="noindex" />
+    }
+    <meta name="theme-color" content="#512BD4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    @if (Model.Assets is not null)
+    {
+        if (Model.Assets.Font is not null)
+        {
+            <link rel="preload" href="@Model.Assets.Font" as="font" type="font/woff2" crossorigin />
+        }
+        if (Model.PreloadImageUrl is not null)
+        {
+            <link rel="preload" href="@Model.PreloadImageUrl" as="image" fetchpriority="high" />
+        }
+        foreach (var style in Model.Assets.Styles)
+        {
+            <link rel="stylesheet" href="@style" />
+        }
+        <script type="module" src="@Model.Assets.Script"></script>
+    }
+</head>
+<body>
+    <div id="root"></div>
+    @if (Model.InitialDataJson is not null)
+    {
+        <script type="application/json" id="initial-data">@Html.Raw(Model.InitialDataJson)</script>
+    }
+    @if (Model.Assets is null)
+    {
+        <main>
+            <h1>The React app is not built yet</h1>
+            <p>Open a terminal in the <code>client</code> folder, run <code>npm install</code> and then <code>npm run build</code>, and reload this page.</p>
+        </main>
+    }
+    @if (Model.Site is { } site)
+    {
+        <noscript>
+            @if (Model.Project is { } project)
+            {
+                <h1>@project.Name</h1>
+                <p>@project.Tagline</p>
+                <p>@project.Summary</p>
+                <p><a href="/">All projects by @site.FullName</a></p>
+            }
+            else
+            {
+                <h1>@site.FullName: @site.Headline</h1>
+                <p>@site.Intro</p>
+                <ul>
+                    @foreach (var item in site.Projects)
+                    {
+                        <li><a href="/projects/@item.Slug">@item.Name</a>: @item.Tagline</li>
+                    }
+                </ul>
+                @if (site.LinkedInUrl is not null)
+                {
+                    <p><a href="@site.LinkedInUrl">LinkedIn</a></p>
+                }
+                @if (site.GitHubUrl is not null)
+                {
+                    <p><a href="@site.GitHubUrl">GitHub</a></p>
+                }
+            }
+        </noscript>
+    }
+</body>
+</html>

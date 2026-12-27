@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+node_modules/
+
+App_Data/
+
+src/Portfolio.Web/wwwroot/app/
