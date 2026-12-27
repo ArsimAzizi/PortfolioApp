@@ -12,6 +12,7 @@ import { moveItem } from '../../lib/moveItem'
 import { ConfirmButton } from './ConfirmButton'
 import { FileField } from './FileField'
 import { MoveButtons } from './MoveButtons'
+import { SmallButton } from './SmallButton'
 
 type PictureChange = { method: 'PUT' | 'DELETE'; path: string; body?: unknown }
 
@@ -88,14 +89,12 @@ function PictureRow({ picture, isSaving, onDescribe, children }: PictureRowProps
         <TextField label="What it shows" value={altText} onChange={setAltText} />
         <div className="row-buttons">
           {isChanged && (
-            <button
-              type="button"
-              className="small-button small-button-strong"
+            <SmallButton tone="strong"
               disabled={isSaving}
               onClick={() => onDescribe(altText)}
             >
               Save description
-            </button>
+            </SmallButton>
           )}
           {children}
         </div>

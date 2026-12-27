@@ -9,7 +9,7 @@ namespace Portfolio.Web.Controllers.Api;
 
 [ApiController]
 [Route("api")]
-public class PublicController(PublicContent content, TimeProvider clock) : ControllerBase
+public partial class PublicController(PublicContent content, TimeProvider clock, ILogger<PublicController> logger) : ControllerBase
 {
     [HttpGet("site")]
     public Task<SiteDto> Site(CancellationToken cancellation) => content.GetSiteAsync(cancellation);
@@ -25,11 +25,11 @@ public class PublicController(PublicContent content, TimeProvider clock) : Contr
     [EnableRateLimiting(RateLimits.Messages)]
     public async Task<IActionResult> SendMessage(
         MessageInput input, [FromServices] PortfolioDbContext db, [FromServices] MessageNotifier notifier,
-        [FromServices] ILogger<PublicController> logger, CancellationToken cancellation)
+        CancellationToken cancellation)
     {
         if (!string.IsNullOrEmpty(input.Website))
         {
-            logger.LogInformation("Dropped a contact message, because the hidden field was filled in.");
+            LogDroppedMessage();
             return Accepted();
         }
 
@@ -57,4 +57,7 @@ public class PublicController(PublicContent content, TimeProvider clock) : Contr
 
         return NoContent();
     }
+
+    [LoggerMessage(LogLevel.Information, "Dropped a contact message, because the hidden field was filled in.")]
+    private partial void LogDroppedMessage();
 }

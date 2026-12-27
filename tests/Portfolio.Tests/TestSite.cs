@@ -107,11 +107,12 @@ public sealed class FakeMail : IMailSender
 {
     public bool IsConfigured { get; set; }
     public bool IsBroken { get; set; }
+    public string? RefusedSender { get; set; }
     public List<string> Sent { get; } = [];
 
     public Task SendAsync(ContactMessage message, CancellationToken cancellation)
     {
-        if (IsBroken)
+        if (IsBroken || message.Email == RefusedSender)
         {
             throw new InvalidOperationException("The mail server does not answer.");
         }

@@ -2,8 +2,7 @@ import { useMutation, type QueryKey } from '@tanstack/react-query'
 import { useState } from 'react'
 import { fieldErrors } from '../../api/client'
 import { queryClient, refreshPublicPages } from '../../api/queries'
-
-type TextKey<T> = { [K in keyof T]: T[K] extends string | null ? K : never }[keyof T] & string
+import { createTextBinder } from '../../lib/bindText'
 
 type EditorOptions<Entity, Draft> = {
   initial: Draft
@@ -12,10 +11,11 @@ type EditorOptions<Entity, Draft> = {
   keyOf: (entity: Entity) => QueryKey
   reloadKey?: QueryKey
   onSaved?: () => void
+  closesWhenSaved?: boolean
 }
 
-export function useEditor<Entity, Draft extends object>(options: EditorOptions<Entity, Draft>) {
-  const { initial, toDraft, send, keyOf, reloadKey, onSaved } = options
+export function useEditor<Entity, Draft extends { version: string }>(options: EditorOptions<Entity, Draft>) {
+  const { initial, toDraft, send, keyOf, reloadKey, onSaved, closesWhenSaved = false } = options
   const [saved, setSaved] = useState(initial)
   const [draft, setDraft] = useState(initial)
   const isDirty = JSON.stringify(draft) !== JSON.stringify(saved)
@@ -28,9 +28,11 @@ export function useEditor<Entity, Draft extends object>(options: EditorOptions<E
   }
 
   const save = useMutation({
-    mutationFn: () => send(draft),
-    onSuccess: (result) => {
-      replace(toDraft(result))
+    mutationFn: (sent: Draft) => send(sent),
+    onSuccess: (result, sent) => {
+      const next = toDraft(result)
+      setSaved(next)
+      setDraft((current) => (current === sent || closesWhenSaved ? next : { ...current, version: next.version }))
       queryClient.setQueryData(keyOf(result), result)
       refreshPublicPages()
       onSaved?.()
@@ -46,11 +48,5 @@ export function useEditor<Entity, Draft extends object>(options: EditorOptions<E
     if (fresh) replace(toDraft(fresh))
   }
 
-  const bindText = (name: TextKey<Draft>) => ({
-    value: draft[name] as string | null,
-    onChange: (value: string) => setDraft((old) => ({ ...old, [name]: value })),
-    error: errors[name],
-  })
-
-  return { saved, draft, isDirty, errors, save, set, replace, reload, bindText }
+  return { saved, draft, isDirty, errors, save, set, replace, reload, bindText: createTextBinder(draft, errors, set) }
 }

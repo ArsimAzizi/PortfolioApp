@@ -20,13 +20,14 @@ public class SiteController(PublicContent content, ViteManifest manifest) : Cont
     public async Task<IActionResult> Home(CancellationToken cancellation)
     {
         var site = await content.GetSiteAsync(cancellation);
+        var images = site.Projects.SelectMany(p => p.Images).ToList();
         return Shell(new ShellViewModel
         {
             Title = $"{site.FullName}, .NET developer",
             Description = site.Intro,
             CanonicalUrl = Absolute("/"),
-            ImageUrl = Absolute(site.Projects.SelectMany(p => p.Images).FirstOrDefault()?.Url),
-            PreloadImageUrl = FirstWide(site.Projects.SelectMany(p => p.Images))?.Url,
+            ImageUrl = Absolute(First(images)?.Url),
+            PreloadImageUrl = FirstWide(images)?.Url,
             Site = site,
             InitialDataJson = ToJson(new { site })
         });
@@ -47,8 +48,8 @@ public class SiteController(PublicContent content, ViteManifest manifest) : Cont
             Title = $"{project.Name}, a project by {site.FullName}",
             Description = $"{project.Tagline}. {project.Summary}",
             CanonicalUrl = Absolute($"/projects/{project.Slug}"),
-            ImageUrl = Absolute(project.Images.FirstOrDefault()?.Url),
-            PreloadImageUrl = (FirstWide(project.Images) ?? project.Images.FirstOrDefault())?.Url,
+            ImageUrl = Absolute(First(project.Images)?.Url),
+            PreloadImageUrl = (FirstWide(project.Images) ?? First(project.Images))?.Url,
             HideFromSearch = !project.IsPublished,
             Site = site,
             Project = project,
@@ -121,6 +122,8 @@ public class SiteController(PublicContent content, ViteManifest manifest) : Cont
     }
 
     private static string ToJson(object data) => JsonSerializer.Serialize(data, ScriptJson);
+
+    private static ImageDto? First(IReadOnlyList<ImageDto> images) => images.Count > 0 ? images[0] : null;
 
     private static ImageDto? FirstWide(IEnumerable<ImageDto> images) => images.FirstOrDefault(i => i.Width >= i.Height);
 

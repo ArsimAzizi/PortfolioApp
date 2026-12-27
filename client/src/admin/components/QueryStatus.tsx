@@ -1,4 +1,5 @@
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { SmallButton } from './SmallButton'
 
 type QueryStatusProps = { query: { isPending: boolean; error: Error | null; refetch: () => unknown } }
 
@@ -7,9 +8,9 @@ export function QueryStatus({ query }: QueryStatusProps) {
     return (
       <div className="query-error">
         <ErrorMessage error={query.error} />
-        <button type="button" className="small-button" onClick={() => void query.refetch()}>
+        <SmallButton onClick={() => void query.refetch()}>
           Try again
-        </button>
+        </SmallButton>
       </div>
     )
   }

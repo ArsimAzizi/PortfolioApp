@@ -25,16 +25,7 @@ public class ViteManifest(IWebHostEnvironment environment)
                 var changedAt = File.GetLastWriteTimeUtc(file);
                 if (_assets is null || changedAt != _readAt)
                 {
-                    using var json = JsonDocument.Parse(File.ReadAllText(file));
-                    var entry = json.RootElement.GetProperty(Entry);
-                    _assets = new ClientAssets(
-                        $"/app/{entry.GetProperty("file").GetString()}",
-                        entry.TryGetProperty("css", out var css)
-                            ? css.EnumerateArray().Select(c => $"/app/{c.GetString()}").ToArray()
-                            : [],
-                        json.RootElement.TryGetProperty(MainFont, out var font)
-                            ? $"/app/{font.GetProperty("file").GetString()}"
-                            : null);
+                    _assets = Read(file);
                     _readAt = changedAt;
                 }
 
@@ -42,6 +33,18 @@ public class ViteManifest(IWebHostEnvironment environment)
             }
         }
     }
+
+    private static ClientAssets Read(string file)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(file));
+        var entry = json.RootElement.GetProperty(Entry);
+        return new ClientAssets(
+            AddressOf(entry.GetProperty("file")),
+            entry.TryGetProperty("css", out var css) ? [.. css.EnumerateArray().Select(AddressOf)] : [],
+            json.RootElement.TryGetProperty(MainFont, out var font) ? AddressOf(font.GetProperty("file")) : null);
+    }
+
+    private static string AddressOf(JsonElement file) => $"/app/{file.GetString()}";
 }
 
 public record ClientAssets(string Script, string[] Styles, string? Font);

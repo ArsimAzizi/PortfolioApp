@@ -20,7 +20,6 @@ public class SessionController(
     [HttpGet]
     public async Task<SessionDto> Get(CancellationToken cancellation)
     {
-        Response.Headers.CacheControl = "no-store";
         var token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken!;
         return new SessionDto(
             User.IsOwner(),

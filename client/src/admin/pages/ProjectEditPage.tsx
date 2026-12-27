@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { change } from '../../api/client'
 import { queryClient, queryKeys, refresh, refreshPublicPages, useEditableProject } from '../../api/queries'
-import type { EditableProject, ProjectDraft } from '../../api/types'
+import type { EditableProject } from '../../api/types'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { Form } from '../../components/Form'
 import { TextField } from '../../components/TextField'
@@ -15,36 +15,8 @@ import { PictureEditor } from '../components/PictureEditor'
 import { QueryStatus } from '../components/QueryStatus'
 import { SaveBar } from '../components/SaveBar'
 import { useEditor } from '../hooks/useEditor'
-
-type ProjectForm = Omit<ProjectDraft, 'technologies'> & { technologies: string }
-
-const newProject: ProjectDraft = {
-  version: '00000000-0000-0000-0000-000000000000',
-  name: '',
-  slug: '',
-  tagline: '',
-  summary: '',
-  period: '',
-  size: '',
-  repoUrl: '',
-  liveUrl: '',
-  codeNote: '',
-  accent: '#ECE8FB',
-  isPublished: false,
-  technologies: [],
-  highlights: [],
-  layers: [],
-}
-
-const toForm = (project: ProjectDraft): ProjectForm => ({ ...project, technologies: project.technologies.join(', ') })
-
-const toProject = (form: ProjectForm): ProjectDraft => ({
-  ...form,
-  technologies: form.technologies
-    .split(',')
-    .map((technology) => technology.trim())
-    .filter(Boolean),
-})
+import { newProject, toForm, toProject, type ProjectForm } from '../lib/projectForm'
+import { titledTextList } from '../lib/titledTextList'
 
 export function ProjectEditPage() {
   const params = useParams()
@@ -67,7 +39,7 @@ function ProjectEditor({ existing }: { existing?: EditableProject }) {
   const navigate = useNavigate()
   const accentId = useId()
   const { saved, draft, isDirty, errors, save, set, replace, reload, bindText } = useEditor<EditableProject, ProjectForm>({
-    initial: toForm(existing ?? newProject),
+    initial: existing ? toForm(existing) : newProject,
     toDraft: toForm,
     send: (form) =>
       existing
@@ -76,6 +48,7 @@ function ProjectEditor({ existing }: { existing?: EditableProject }) {
     keyOf: (project) => queryKeys.editableProject(project.id),
     reloadKey: existing && queryKeys.editableProject(existing.id),
     onSaved: () => refresh(queryKeys.projectRows),
+    closesWhenSaved: !existing,
   })
   const remove = useMutation({
     mutationFn: (id: number) => change('DELETE', `/api/admin/projects/${id}`),
@@ -88,7 +61,7 @@ function ProjectEditor({ existing }: { existing?: EditableProject }) {
   })
 
   function submit() {
-    save.mutate(undefined, {
+    save.mutate(draft, {
       onSuccess: (result) => {
         if (!existing) void navigate(`/admin/projects/${result.id}`, { replace: true })
       },
@@ -145,12 +118,8 @@ function ProjectEditor({ existing }: { existing?: EditableProject }) {
           title="What is worth a look"
           itemName="highlight"
           path="highlights"
-          columns={[
-            { name: 'title', label: 'Title' },
-            { name: 'text', label: 'Text', rows: 3 },
-          ]}
+          {...titledTextList()}
           items={draft.highlights}
-          emptyItem={{ title: '', text: '' }}
           errors={errors}
           onChange={(highlights) => set({ highlights })}
         />
@@ -175,12 +144,7 @@ function ProjectEditor({ existing }: { existing?: EditableProject }) {
           />
           Show this project to visitors
         </label>
-        <SaveBar
-          label="Save project"
-          isDirty={isDirty}
-          save={save}
-          onReload={() => void reload()}
-        />
+        <SaveBar label="Save project" isDirty={isDirty} save={save} onReload={() => void reload()} />
       </Form>
       {existing && (
         <>

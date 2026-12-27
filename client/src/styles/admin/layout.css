@@ -1,0 +1,158 @@
+.admin {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--paper);
+  font-size: 1rem;
+}
+
+.admin-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  height: 100vh;
+  padding: 1.5rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.admin-side a,
+.admin-side button {
+  color: inherit;
+}
+
+.admin-side :focus-visible {
+  outline-color: var(--white);
+}
+
+.admin-home {
+  padding-inline: 0.75rem;
+}
+
+.admin-side nav {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.admin-side nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-side nav a:hover {
+  background: var(--ink-soft);
+}
+
+.admin-side nav a.active {
+  background: var(--violet);
+}
+
+.count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 1rem;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.admin-who {
+  margin-top: auto;
+  padding-inline: 0.75rem;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-main {
+  width: 100%;
+  max-width: 58rem;
+  padding: 2rem var(--gutter) 5rem;
+}
+
+.admin-main h1,
+.door h1 {
+  font-size: 1.875rem;
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+}
+
+.admin-main h2 {
+  font-size: 1.25rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.admin-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-main :is(input, textarea, select) {
+  scroll-margin-block: 6rem;
+}
+
+.admin-who .form-error {
+  color: var(--danger-light);
+}
+
+.door {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+  background: var(--violet);
+}
+
+.door form {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 26rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+@media (max-width: 56rem) {
+  .admin {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .admin-side {
+    position: static;
+    height: auto;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .admin-side nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .admin-side nav a {
+    gap: 0.5rem;
+  }
+
+  .admin-who {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0;
+  }
+}

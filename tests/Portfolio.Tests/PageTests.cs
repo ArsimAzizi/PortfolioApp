@@ -101,6 +101,20 @@ public class PageTests
     }
 
     [Fact]
+    public async Task Pages_are_compressed_but_answers_with_a_form_token_are_not()
+    {
+        using var site = new TestSite();
+        var visitor = site.NewBrowser();
+        visitor.Raw.DefaultRequestHeaders.Add("Accept-Encoding", "br");
+
+        Assert.Equal(["br"], (await visitor.GetAsync("/")).Content.Headers.ContentEncoding);
+
+        var session = await visitor.GetAsync("/api/session");
+        Assert.Empty(session.Content.Headers.ContentEncoding);
+        Assert.True(session.Headers.CacheControl!.NoStore);
+    }
+
+    [Fact]
     public async Task The_migrations_match_the_model()
     {
         using var site = new TestSite();

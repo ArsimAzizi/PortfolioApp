@@ -1,12 +1,12 @@
 # Portfolio
 
-My portfolio as a full-stack web app. The front end is React, the back end is ASP.NET Core MVC on .NET 10, and the data is in SQLite.
+My portfolio as a full-stack web app. The front end is React, the back end is ASP.NET Core MVC on .NET 11, and the data is in SQLite.
 
 Visitors read about my projects and send me messages. I sign in to add projects, upload pictures, read messages and see how often each page was opened. None of that needs a code change.
 
 ## Run it
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```
 dotnet run --project src/Portfolio.Web
@@ -53,7 +53,7 @@ After a fresh `git clone`, run `npm install` and `npm run build` once, because t
 dotnet test
 ```
 
-64 tests. Most of them start the real app in memory, with a real SQLite database, and send real requests.
+66 tests. Most of them start the real app in memory, with a real SQLite database, and send real requests.
 
 ## How it is built
 
@@ -64,6 +64,7 @@ client/                React, TypeScript, Vite
   src/hooks/, src/lib/ Small shared helpers
   src/pages/           Public pages, with a folder each for home and project
   src/admin/           Admin area, loaded only when it is opened
+  src/styles/          Base styles, then one folder each for the public site and the admin area
 src/Portfolio.Core/    Entities and rules. References nothing
 src/Portfolio.Data/    EF Core: DbContext, migrations, starting content
 src/Portfolio.Web/     ASP.NET Core MVC: controllers, page shell, uploads, login, email
@@ -113,7 +114,7 @@ This builds React first, so it needs Node.js on the computer where you run it. T
 
 The host must do two things. Check both before you choose one:
 
-- run ASP.NET Core 10 (GitHub Pages and other static hosts cannot)
+- run ASP.NET Core 11 (GitHub Pages and other static hosts cannot)
 - **keep a folder between deployments.** The database and uploads are in `App_Data`. If a deployment empties it, everything you added is gone.
 
 Set `Storage__Path` to a folder outside the app if the host offers one. If the app runs behind a proxy, set `Proxy__TrustForwardedHeaders` to `true`.

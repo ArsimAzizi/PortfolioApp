@@ -36,7 +36,7 @@ services.AddControllersWithViews(options =>
 services.AddProblemDetails();
 services.AddRateLimits();
 services.AddHealthChecks();
-services.AddStaticFileCompression();
+services.AddCompression();
 
 var isBehindProxy = configuration.GetValue<bool>("Proxy:TrustForwardedHeaders");
 if (isBehindProxy)

@@ -28,9 +28,9 @@ public class ProjectInput : IValidatableObject
     [MaxLength(20, ErrorMessage = "Use at most 20 highlights.")] public List<HighlightInput> Highlights { get; set; } = [];
     [MaxLength(12, ErrorMessage = "Use at most 12 parts.")] public List<LayerInput> Layers { get; set; } = [];
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext context)
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (Core.Rules.Slug.From(string.IsNullOrWhiteSpace(Slug) ? Name : Slug).Length == 0)
+        if (ChosenSlug().Length == 0)
         {
             yield return new ValidationResult("The address needs at least one letter a to z or a number.", ["slug"]);
         }
@@ -44,7 +44,7 @@ public class ProjectInput : IValidatableObject
     public void ApplyTo(Project project)
     {
         project.Name = Name.Trim();
-        project.Slug = Core.Rules.Slug.From(string.IsNullOrWhiteSpace(Slug) ? Name : Slug);
+        project.Slug = ChosenSlug();
         project.Tagline = Tagline.Trim();
         project.Summary = Summary.Trim();
         project.Period = Period?.Trim() ?? "";
@@ -58,6 +58,8 @@ public class ProjectInput : IValidatableObject
         project.Highlights = [.. Highlights.Select(h => new Highlight { Title = h.Title.Trim(), Text = h.Text.Trim() })];
         project.Layers = [.. Layers.Select(l => new Layer { Name = l.Name.Trim(), Role = l.Role.Trim() })];
     }
+
+    private string ChosenSlug() => Core.Rules.Slug.From(string.IsNullOrWhiteSpace(Slug) ? Name : Slug);
 }
 
 public class HighlightInput

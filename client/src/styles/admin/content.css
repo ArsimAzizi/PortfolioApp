@@ -1,0 +1,292 @@
+.panel,
+.numbers > div,
+.message,
+.project-rows li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.panel {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+}
+
+.panel-narrow {
+  max-width: 30rem;
+}
+
+.panel > .field,
+.panel > .list-editor,
+.panel > figure,
+.panel > table,
+.panel > ol {
+  width: 100%;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.25rem;
+}
+
+.numbers > div {
+  padding: 1.1rem 1.5rem;
+}
+
+.numbers dt {
+  color: var(--muted);
+}
+
+.numbers dd {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.numbers a {
+  color: inherit;
+}
+
+.chart {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chart-reading {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-area {
+  position: relative;
+  height: 12rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.chart-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.chart-line-top {
+  top: 0;
+}
+
+.chart-line-half {
+  top: 50%;
+}
+
+.bars {
+  position: absolute;
+  inset: 0 0 0 2.25rem;
+  display: flex;
+}
+
+.bar {
+  display: flex;
+  flex: 1;
+  align-items: end;
+  justify-content: center;
+}
+
+.bar span {
+  width: min(calc(100% - 2px), 1.5rem);
+  border-radius: 4px 4px 0 0;
+  background: var(--violet);
+}
+
+.bar-active {
+  background: var(--paper);
+}
+
+.bar-active span {
+  background: var(--violet-deep);
+}
+
+.chart-days {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 2.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.chart summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin th,
+.admin td {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.admin th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.admin .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.messages {
+  display: grid;
+  gap: 1rem;
+}
+
+.message {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.message-new {
+  border-color: var(--violet);
+  box-shadow: inset 4px 0 0 var(--violet);
+}
+
+.message-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.message-head time {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.message-body {
+  max-width: 44rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.project-rows {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.project-rows li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+}
+
+.project-rows img,
+.pictures img,
+.no-picture {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  object-fit: cover;
+  object-position: top;
+}
+
+.no-picture {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.project-rows .side-note {
+  margin-top: 0.25rem;
+}
+
+.list-editor {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.list-editor legend {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.list-editor ol,
+.pictures {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.list-editor li {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.list-fields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pictures li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.pictures li > div {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.add-picture {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  width: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.add-picture .field {
+  width: 100%;
+}
+
+@media (max-width: 56rem) {
+  .project-rows li,
+  .pictures li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-rows img,
+  .pictures img,
+  .no-picture {
+    max-width: 14rem;
+  }
+}

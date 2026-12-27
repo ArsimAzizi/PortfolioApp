@@ -1,6 +1,6 @@
-import { useMutation } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
-import { change, fieldErrors } from '../api/client'
+import { useEffect, useRef } from 'react'
+import { change } from '../api/client'
+import { useForm } from '../hooks/useForm'
 import { ErrorMessage } from './ErrorMessage'
 import { Form } from './Form'
 import { SubmitButton } from './SubmitButton'
@@ -9,11 +9,13 @@ import { TextField } from './TextField'
 const emptyMessage = { name: '', email: '', body: '', website: '' }
 
 export function ContactForm() {
-  const [message, setMessage] = useState(emptyMessage)
   const confirmation = useRef<HTMLDivElement>(null)
-  const sending = useMutation({ mutationFn: () => change('POST', '/api/messages', message) })
-  const errors = fieldErrors(sending.error)
-  const set = (part: Partial<typeof emptyMessage>) => setMessage((old) => ({ ...old, ...part }))
+  const {
+    values: message,
+    set,
+    sending,
+    bindText,
+  } = useForm({ initial: emptyMessage, send: (values) => change('POST', '/api/messages', values) })
 
   useEffect(() => {
     if (sending.isSuccess) confirmation.current?.focus()
@@ -40,22 +42,9 @@ export function ContactForm() {
 
   return (
     <Form className="contact-form" error={sending.error} onSubmit={() => sending.mutate()}>
-      <TextField
-        label="Your name"
-        autoComplete="name"
-        value={message.name}
-        onChange={(name) => set({ name })}
-        error={errors.name}
-      />
-      <TextField
-        label="Your email"
-        type="email"
-        autoComplete="email"
-        value={message.email}
-        onChange={(email) => set({ email })}
-        error={errors.email}
-      />
-      <TextField label="Message" rows={5} value={message.body} onChange={(body) => set({ body })} error={errors.body} />
+      <TextField label="Your name" autoComplete="name" {...bindText('name')} />
+      <TextField label="Your email" type="email" autoComplete="email" {...bindText('email')} />
+      <TextField label="Message" rows={5} {...bindText('body')} />
       <div className="trap" aria-hidden="true">
         <label>
           Leave this empty

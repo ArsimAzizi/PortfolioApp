@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace Portfolio.Core.Rules;
 
-public sealed record ImageInfo(string Extension, string ContentType, int Width, int Height)
+public sealed record ImageInfo(string Extension, int Width, int Height)
 {
     public const int MaxSide = 10_000;
 
@@ -21,7 +21,7 @@ public sealed record ImageInfo(string Extension, string ContentType, int Width, 
         }
 
         return new ImageInfo(
-            ".png", "image/png",
+            ".png",
             BinaryPrimitives.ReadInt32BigEndian(file.Slice(16, 4)),
             BinaryPrimitives.ReadInt32BigEndian(file.Slice(20, 4)));
     }
@@ -51,7 +51,7 @@ public sealed record ImageInfo(string Extension, string ContentType, int Width, 
             if (marker is >= 0xC0 and <= 0xCF and not (0xC4 or 0xC8 or 0xCC))
             {
                 return new ImageInfo(
-                    ".jpg", "image/jpeg",
+                    ".jpg",
                     BinaryPrimitives.ReadUInt16BigEndian(file.Slice(at + 7, 2)),
                     BinaryPrimitives.ReadUInt16BigEndian(file.Slice(at + 5, 2)));
             }
@@ -98,6 +98,6 @@ public sealed record ImageInfo(string Extension, string ContentType, int Width, 
             return null;
         }
 
-        return new ImageInfo(".webp", "image/webp", width, height);
+        return new ImageInfo(".webp", width, height);
     }
 }

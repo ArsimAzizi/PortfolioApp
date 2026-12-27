@@ -26,24 +26,28 @@ export function HomePage() {
           {site.projects.length === 0 && <p>New projects are on the way.</p>}
         </section>
 
-        <section className="band" id="how-i-work" aria-labelledby="how-title">
-          <div className="container">
-            <h2 id="how-title">How I work</h2>
-            <div className="principles">
-              {site.principles.map((principle) => (
-                <div key={principle.title}>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.text}</p>
-                </div>
-              ))}
+        {site.principles.length > 0 && (
+          <section className="band" id="how-i-work" aria-labelledby="how-title">
+            <div className="container">
+              <h2 id="how-title">How I work</h2>
+              <div className="principles">
+                {site.principles.map((principle) => (
+                  <div key={principle.title}>
+                    <h3>{principle.title}</h3>
+                    <p>{principle.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        <section className="container skills" id="skills" aria-labelledby="skills-title">
-          <h2 id="skills-title">Skills</h2>
-          <DefinitionList items={site.skills.map(({ name, items }) => ({ label: name, value: items }))} />
-        </section>
+        {site.skills.length > 0 && (
+          <section className="container skills" id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <DefinitionList items={site.skills.map(({ name, items }) => ({ label: name, value: items }))} />
+          </section>
+        )}
 
         <Background site={site} />
       </main>

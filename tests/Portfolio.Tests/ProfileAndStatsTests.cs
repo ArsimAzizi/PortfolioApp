@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
+using Portfolio.Web.Services;
 
 namespace Portfolio.Tests;
 
@@ -46,6 +47,9 @@ public class ProfileAndStatsTests
 
         var fake = await owner.UploadAsync(HttpMethod.Put, "/api/admin/profile/cv", Pictures.Png, "cv.pdf");
         Assert.Equal(["file"], await fake.RefusedFieldsAsync());
+
+        var large = await owner.UploadAsync(HttpMethod.Put, "/api/admin/profile/cv", new byte[FileStore.MaxCvBytes + 1], "cv.pdf");
+        Assert.Equal(["file"], await large.RefusedFieldsAsync());
 
         var real = await owner.UploadAsync(HttpMethod.Put, "/api/admin/profile/cv", Encoding.ASCII.GetBytes("%PDF-1.7 new"), "cv.pdf");
         Assert.Equal(HttpStatusCode.NoContent, real.StatusCode);

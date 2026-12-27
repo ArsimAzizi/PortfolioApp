@@ -8,24 +8,27 @@ import { formatDateTime } from '../../lib/format'
 import { ConfirmButton } from '../components/ConfirmButton'
 import { PageTitle } from '../components/PageTitle'
 import { QueryStatus } from '../components/QueryStatus'
+import { SegmentedControl } from '../components/SegmentedControl'
+import { SmallButton } from '../components/SmallButton'
 
 const replySubject = encodeURIComponent('Re: your message on my portfolio')
 
+type Folder = 'inbox' | 'archive'
+
+const folders: { value: Folder; label: string }[] = [
+  { value: 'inbox', label: 'Inbox' },
+  { value: 'archive', label: 'Archive' },
+]
+
 export function MessagesPage() {
-  const [archived, setArchived] = useState(false)
+  const [folder, setFolder] = useState<Folder>('inbox')
+  const archived = folder === 'archive'
   const messages = useMessages(archived)
 
   return (
     <>
       <PageTitle title="Messages">
-        <div className="switch" role="group" aria-label="Which messages">
-          <button type="button" aria-pressed={!archived} onClick={() => setArchived(false)}>
-            Inbox
-          </button>
-          <button type="button" aria-pressed={archived} onClick={() => setArchived(true)}>
-            Archive
-          </button>
-        </div>
+        <SegmentedControl label="Which messages" options={folders} value={folder} onChange={setFolder} />
       </PageTitle>
       <QueryStatus query={messages} />
       {messages.data?.length === 0 && (
@@ -77,22 +80,18 @@ function MessageRow({ message }: { message: Message }) {
         >
           Reply to {message.email}
         </a>
-        <button
-          type="button"
-          className="small-button"
+        <SmallButton
           disabled={update.isPending}
           onClick={() => setRead(!message.isRead)}
         >
           {message.isRead ? 'Mark as new' : 'Mark as read'}
-        </button>
-        <button
-          type="button"
-          className="small-button"
+        </SmallButton>
+        <SmallButton
           disabled={update.isPending}
           onClick={() => setArchived(!message.isArchived)}
         >
           {message.isArchived ? 'Move to inbox' : 'Archive'}
-        </button>
+        </SmallButton>
         <ConfirmButton
           label="Delete"
           question="Delete this message for good?"

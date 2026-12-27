@@ -4,7 +4,7 @@ using Portfolio.Web.Services;
 
 namespace Portfolio.Web.Startup;
 
-public static class DatabaseStartup
+public static partial class DatabaseStartup
 {
     public static async Task PrepareDatabaseAsync(this WebApplication app)
     {
@@ -29,9 +29,10 @@ public static class DatabaseStartup
         await using var scope = app.Services.CreateAsyncScope();
         if (!await scope.ServiceProvider.GetRequiredService<PortfolioDbContext>().Users.AnyAsync())
         {
-            app.Logger.LogWarning(
-                "This site has no owner yet. Open /admin and use this setup code: {Code}",
-                app.Services.GetRequiredService<SetupCode>().Value);
+            LogSetupCode(app.Logger, app.Services.GetRequiredService<SetupCode>().Value);
         }
     }
+
+    [LoggerMessage(LogLevel.Warning, "This site has no owner yet. Open /admin and use this setup code: {Code}")]
+    private static partial void LogSetupCode(ILogger logger, string code);
 }

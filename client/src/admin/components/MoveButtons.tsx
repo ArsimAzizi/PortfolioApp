@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SmallButton } from './SmallButton'
 
 type MoveButtonsProps = {
   name: string
@@ -12,24 +13,20 @@ type MoveButtonsProps = {
 export function MoveButtons({ name, index, count, disabled = false, onMove, children }: MoveButtonsProps) {
   return (
     <div className="row-buttons">
-      <button
-        type="button"
-        className="small-button"
+      <SmallButton
         aria-label={`Move ${name} up`}
         disabled={disabled || index === 0}
         onClick={() => onMove(index, index - 1)}
       >
         Up
-      </button>
-      <button
-        type="button"
-        className="small-button"
+      </SmallButton>
+      <SmallButton
         aria-label={`Move ${name} down`}
         disabled={disabled || index === count - 1}
         onClick={() => onMove(index, index + 1)}
       >
         Down
-      </button>
+      </SmallButton>
       {children}
     </div>
   )

@@ -35,6 +35,11 @@ public class ProfileController(PortfolioDbContext db, FileStore files) : AdminCo
     [RequestSizeLimit(FileStore.MaxCvBytes + 64 * 1024)]
     public async Task<IActionResult> ReplaceCv(IFormFile file, CancellationToken cancellation)
     {
+        if (file.Length > FileStore.MaxCvBytes)
+        {
+            return Invalid("file", "The PDF is larger than 10 MB.");
+        }
+
         if (await files.SaveCvAsync(file, cancellation) is not { } name)
         {
             return Invalid("file", "This file is not a PDF.");

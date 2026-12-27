@@ -1,16 +1,13 @@
-export const formatNumber = (value: number) => value.toLocaleString('en')
+const numbers = new Intl.NumberFormat('en')
+const dateTimes = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+const dates = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const weekdays = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 
-export const formatDateTime = (utc: string) =>
-  new Date(utc).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+const atMidnight = (day: string) => new Date(`${day}T00:00:00`)
 
-export const formatDate = (day: string) =>
-  formatDay(day, { day: 'numeric', month: 'short', year: 'numeric' })
-
-export const formatWeekday = (day: string) =>
-  formatDay(day, { weekday: 'short', day: 'numeric', month: 'short' })
+export const formatNumber = (value: number) => numbers.format(value)
+export const formatDateTime = (utc: string) => dateTimes.format(new Date(utc))
+export const formatDate = (day: string) => dates.format(atMidnight(day))
+export const formatWeekday = (day: string) => weekdays.format(atMidnight(day))
 
 export const withoutScheme = (url: string) => url.replace(/^https?:\/\//, '')
-
-function formatDay(day: string, options: Intl.DateTimeFormatOptions) {
-  return new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', options)
-}

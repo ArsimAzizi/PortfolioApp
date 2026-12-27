@@ -10,6 +10,7 @@ import { PageTitle } from '../components/PageTitle'
 import { QueryStatus } from '../components/QueryStatus'
 import { SaveBar } from '../components/SaveBar'
 import { useEditor } from '../hooks/useEditor'
+import { titledTextList } from '../lib/titledTextList'
 
 export function ProfilePage() {
   const profile = useProfile()
@@ -40,7 +41,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
   })
 
   return (
-    <Form error={save.error} onSubmit={() => save.mutate()}>
+    <Form error={save.error} onSubmit={() => save.mutate(draft)}>
       <LeaveGuard when={isDirty && !save.isPending} />
       <section className="panel">
         <h2>First screen</h2>
@@ -70,12 +71,8 @@ function ProfileForm({ profile }: { profile: Profile }) {
         title="How I work"
         itemName="principle"
         path="principles"
-        columns={[
-          { name: 'title', label: 'Title' },
-          { name: 'text', label: 'Text', rows: 3 },
-        ]}
+        {...titledTextList()}
         items={draft.principles}
-        emptyItem={{ title: '', text: '' }}
         errors={errors}
         onChange={(principles) => set({ principles })}
       />
@@ -96,12 +93,8 @@ function ProfileForm({ profile }: { profile: Profile }) {
         title="Education"
         itemName="entry"
         path="education"
-        columns={[
-          { name: 'title', label: 'Title' },
-          { name: 'text', label: 'Details', rows: 2 },
-        ]}
+        {...titledTextList('Details', 2)}
         items={draft.education}
-        emptyItem={{ title: '', text: '' }}
         errors={errors}
         onChange={(education) => set({ education })}
       />
@@ -132,12 +125,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
         errors={errors}
         onChange={(workLog) => set({ workLog })}
       />
-      <SaveBar
-        label="Save profile"
-        isDirty={isDirty}
-        save={save}
-        onReload={() => void reload()}
-      />
+      <SaveBar label="Save profile" isDirty={isDirty} save={save} onReload={() => void reload()} />
     </Form>
   )
 }

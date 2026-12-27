@@ -1,10 +1,11 @@
 using System.Threading.Channels;
 using Microsoft.EntityFrameworkCore;
+using Portfolio.Core.Entities;
 using Portfolio.Data;
 
 namespace Portfolio.Web.Services;
 
-public class MessageNotifier(
+public partial class MessageNotifier(
     IServiceScopeFactory scopes,
     IMailSender mail,
     TimeProvider clock,
@@ -18,19 +19,19 @@ public class MessageNotifier(
 
     public void Wake() => _wake.Writer.TryWrite(true);
 
-    protected override async Task ExecuteAsync(CancellationToken stopping)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!mail.IsConfigured)
         {
-            logger.LogInformation("Email is not configured. Contact messages are kept in the admin inbox only.");
+            LogNotConfigured();
             return;
         }
 
-        while (!stopping.IsCancellationRequested)
+        while (!stoppingToken.IsCancellationRequested)
         {
-            await SendPendingAsync(stopping);
+            await SendPendingAsync(stoppingToken);
 
-            using var wait = CancellationTokenSource.CreateLinkedTokenSource(stopping);
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
             wait.CancelAfter(RetryAfter);
             try
             {
@@ -57,7 +58,11 @@ public class MessageNotifier(
 
             foreach (var message in pending)
             {
-                await mail.SendAsync(message, cancellation);
+                if (!await TrySendAsync(message, cancellation))
+                {
+                    continue;
+                }
+
                 message.NotifiedUtc = clock.GetUtcNow().UtcDateTime;
                 await db.SaveChangesAsync(cancellation);
                 sent++;
@@ -65,9 +70,32 @@ public class MessageNotifier(
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
-            logger.LogError(error, "Could not email a contact message. It is safe in the inbox, and I will try again.");
+            LogCheckFailed(error);
         }
 
         return sent;
     }
+
+    private async Task<bool> TrySendAsync(ContactMessage message, CancellationToken cancellation)
+    {
+        try
+        {
+            await mail.SendAsync(message, cancellation);
+            return true;
+        }
+        catch (Exception error) when (error is not OperationCanceledException)
+        {
+            LogSendFailed(error, message.Id);
+            return false;
+        }
+    }
+
+    [LoggerMessage(LogLevel.Information, "Email is not configured. Contact messages are kept in the admin inbox only.")]
+    private partial void LogNotConfigured();
+
+    [LoggerMessage(LogLevel.Error, "Could not email contact message {MessageId}. It is safe in the inbox, and I will try again.")]
+    private partial void LogSendFailed(Exception error, int messageId);
+
+    [LoggerMessage(LogLevel.Error, "Could not check for contact messages to email. I will try again.")]
+    private partial void LogCheckFailed(Exception error);
 }

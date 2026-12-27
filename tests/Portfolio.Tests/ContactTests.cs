@@ -93,6 +93,18 @@ public class ContactTests
     }
 
     [Fact]
+    public async Task One_message_that_cannot_be_sent_does_not_hold_back_the_others()
+    {
+        using var site = new TestSite();
+        site.Mail.RefusedSender = "refused@example.com";
+        await site.NewBrowser().SendAsync(HttpMethod.Post, "/api/messages", Message(email: "refused@example.com", body: "This one is refused."));
+        await site.NewBrowser().SendAsync(HttpMethod.Post, "/api/messages", Message());
+
+        Assert.Equal(1, await site.Services.GetRequiredService<MessageNotifier>().SendPendingAsync(default));
+        Assert.Equal(["We have a role for you."], site.Mail.Sent);
+    }
+
+    [Fact]
     public async Task The_owner_can_read_archive_and_delete_a_message()
     {
         using var site = new TestSite();

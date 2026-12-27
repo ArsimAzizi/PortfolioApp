@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
@@ -6,591 +7,488 @@ using Portfolio.Data;
 
 #nullable disable
 
-namespace Portfolio.Data.Migrations
+namespace Portfolio.Data.Migrations;
+
+[DbContext(typeof(PortfolioDbContext))]
+partial class PortfolioDbContextModelSnapshot : ModelSnapshot
 {
-    [DbContext(typeof(PortfolioDbContext))]
-    partial class PortfolioDbContextModelSnapshot : ModelSnapshot
+    public override string LastMigrationId => "20261227011920_UseComplexJsonCollections";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("AccessFailedCount")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("TEXT");
+                b.Property<string>("ConcurrencyStamp")
+                    .IsConcurrencyToken()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
+                b.Property<string>("Email")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("EmailConfirmed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("LockoutEnabled")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset?>("LockoutEnd")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
+                b.Property<string>("NormalizedEmail")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
+                b.Property<string>("NormalizedUserName")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("TEXT");
+                b.Property<string>("PasswordHash")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("TEXT");
+                b.Property<string>("PhoneNumber")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("PhoneNumberConfirmed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("TEXT");
+                b.Property<string>("SecurityStamp")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("TwoFactorEnabled")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
+                b.Property<string>("UserName")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
+                b.HasIndex("NormalizedEmail")
+                    .HasDatabaseName("EmailIndex");
 
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex");
+                b.HasIndex("NormalizedUserName")
+                    .IsUnique()
+                    .HasDatabaseName("UserNameIndex");
 
-                    b.ToTable("AspNetUsers", (string)null);
-                });
+                b.ToTable("AspNetUsers");
+            });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("ClaimType")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ClaimType")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ClaimValue")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ClaimValue")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserClaims", (string)null);
-                });
+                b.ToTable("AspNetUserClaims");
+            });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
-                {
-                    b.Property<string>("LoginProvider")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+            {
+                b.Property<string>("LoginProvider")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ProviderKey")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ProviderKey")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ProviderDisplayName")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ProviderDisplayName")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("LoginProvider", "ProviderKey");
+                b.HasKey("LoginProvider", "ProviderKey");
 
-                    b.HasIndex("UserId");
+                b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserLogins", (string)null);
-                });
+                b.ToTable("AspNetUserLogins");
+            });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+            {
+                b.Property<string>("UserId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("LoginProvider")
-                        .HasColumnType("TEXT");
+                b.Property<string>("LoginProvider")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Name")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Value")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Value")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("UserId", "LoginProvider", "Name");
+                b.HasKey("UserId", "LoginProvider", "Name");
 
-                    b.ToTable("AspNetUserTokens", (string)null);
-                });
+                b.ToTable("AspNetUserTokens");
+            });
 
-            modelBuilder.Entity("Portfolio.Core.Entities.ContactMessage", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Portfolio.Core.Entities.ContactMessage", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Body")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Body")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsArchived")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsArchived")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("NotifiedUtc")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime?>("NotifiedUtc")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("ReadUtc")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime?>("ReadUtc")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("ReceivedUtc")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("ReceivedUtc")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.HasIndex("IsArchived", "ReceivedUtc");
+                b.HasIndex("IsArchived", "ReceivedUtc");
 
-                    b.ToTable("Messages");
-                });
+                b.ToTable("Messages");
+            });
 
-            modelBuilder.Entity("Portfolio.Core.Entities.DailyView", b =>
-                {
-                    b.Property<DateOnly>("Day")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Portfolio.Core.Entities.DailyView", b =>
+            {
+                b.Property<DateOnly>("Day")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Path")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Path")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("Count")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Count")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("Day", "Path");
+                b.HasKey("Day", "Path");
 
-                    b.ToTable("DailyViews");
-                });
+                b.ToTable("DailyViews");
+            });
 
-            modelBuilder.Entity("Portfolio.Core.Entities.Project", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Portfolio.Core.Entities.Project", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Accent")
-                        .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("TEXT");
+                b.Property<string>("Accent")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("CodeNote")
-                        .HasColumnType("TEXT");
+                b.Property<string>("CodeNote")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsPublished")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsPublished")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("LiveUrl")
-                        .HasColumnType("TEXT");
+                b.Property<string>("LiveUrl")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Period")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Period")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("RepoUrl")
-                        .HasColumnType("TEXT");
+                b.Property<string>("RepoUrl")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Size")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Size")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Slug")
-                        .IsRequired()
-                        .HasMaxLength(80)
-                        .HasColumnType("TEXT");
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("SortOrder")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Summary")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Tagline")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Tagline")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.PrimitiveCollection<string>("Technologies")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.PrimitiveCollection<string>("Technologies")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("UpdatedUtc")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("UpdatedUtc")
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("Version")
-                        .IsConcurrencyToken()
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Highlights", "Portfolio.Core.Entities.Project.Highlights#Highlight", b1 =>
+                    {
+                        b1.Property<string>("Text")
+                            .IsRequired();
 
-                    b.HasIndex("Slug")
-                        .IsUnique();
+                        b1.Property<string>("Title")
+                            .IsRequired();
 
-                    b.ToTable("Projects");
-                });
+                        b1
+                            .ToJson("Highlights")
+                            .HasColumnType("TEXT");
+                    });
 
-            modelBuilder.Entity("Portfolio.Core.Entities.ProjectImage", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Layers", "Portfolio.Core.Entities.Project.Layers#Layer", b1 =>
+                    {
+                        b1.Property<string>("Name")
+                            .IsRequired();
 
-                    b.Property<string>("AltText")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                        b1.Property<string>("Role")
+                            .IsRequired();
 
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                        b1
+                            .ToJson("Layers")
+                            .HasColumnType("TEXT");
+                    });
 
-                    b.Property<int>("Height")
-                        .HasColumnType("INTEGER");
+                b.HasKey("Id");
 
-                    b.Property<int>("ProjectId")
-                        .HasColumnType("INTEGER");
+                b.HasIndex("Slug")
+                    .IsUnique();
 
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("INTEGER");
+                b.ToTable("Projects");
+            });
 
-                    b.Property<int>("Width")
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Portfolio.Core.Entities.ProjectImage", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("Id");
+                b.Property<string>("AltText")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasIndex("ProjectId");
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.ToTable("ProjectImages");
-                });
+                b.Property<int>("Height")
+                    .HasColumnType("INTEGER");
 
-            modelBuilder.Entity("Portfolio.Core.Entities.SiteProfile", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("ProjectId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Availability")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<int>("SortOrder")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("ContactHeading")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<int>("Width")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("ContactText")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.HasKey("Id");
 
-                    b.Property<string>("CvFileName")
-                        .HasColumnType("TEXT");
+                b.HasIndex("ProjectId");
 
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.ToTable("ProjectImages");
+            });
 
-                    b.Property<string>("GitHubUrl")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Portfolio.Core.Entities.SiteProfile", b =>
+            {
+                b.Property<int>("Id")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Headline")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Availability")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Intro")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("ContactHeading")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("LinkedInUrl")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ContactText")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("PublicEmail")
-                        .HasColumnType("TEXT");
+                b.Property<string>("CvFileName")
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("Version")
-                        .IsConcurrencyToken()
-                        .HasColumnType("TEXT");
+                b.Property<string>("FullName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.Property<string>("GitHubUrl")
+                    .HasColumnType("TEXT");
 
-                    b.ToTable("Profiles", t =>
-                        {
-                            t.HasCheckConstraint("CK_Profiles_SingleRow", "\"Id\" = 1");
-                        });
-                });
+                b.Property<string>("Headline")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
-                {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.Property<string>("Intro")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
-                {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.Property<string>("LinkedInUrl")
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
-                {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.Property<string>("PublicEmail")
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Portfolio.Core.Entities.Project", b =>
-                {
-                    b.OwnsMany("Portfolio.Core.Entities.Highlight", "Highlights", b1 =>
-                        {
-                            b1.Property<int>("ProjectId");
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("TEXT");
 
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Education", "Portfolio.Core.Entities.SiteProfile.Education#EducationItem", b1 =>
+                    {
+                        b1.Property<string>("Details")
+                            .IsRequired();
 
-                            b1.Property<string>("Text")
-                                .IsRequired();
+                        b1.Property<string>("Title")
+                            .IsRequired();
 
-                            b1.Property<string>("Title")
-                                .IsRequired();
+                        b1
+                            .ToJson("Education")
+                            .HasColumnType("TEXT");
+                    });
 
-                            b1.HasKey("ProjectId", "__synthesizedOrdinal");
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Languages", "Portfolio.Core.Entities.SiteProfile.Languages#LanguageItem", b1 =>
+                    {
+                        b1.Property<string>("Details");
 
-                            b1.ToTable("Projects");
+                        b1.Property<string>("Level")
+                            .IsRequired();
 
-                            b1
-                                .ToJson("Highlights")
-                                .HasColumnType("TEXT");
+                        b1.Property<string>("Name")
+                            .IsRequired();
 
-                            b1.WithOwner()
-                                .HasForeignKey("ProjectId");
-                        });
+                        b1
+                            .ToJson("Languages")
+                            .HasColumnType("TEXT");
+                    });
 
-                    b.OwnsMany("Portfolio.Core.Entities.Layer", "Layers", b1 =>
-                        {
-                            b1.Property<int>("ProjectId");
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Principles", "Portfolio.Core.Entities.SiteProfile.Principles#Principle", b1 =>
+                    {
+                        b1.Property<string>("Text")
+                            .IsRequired();
 
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
+                        b1.Property<string>("Title")
+                            .IsRequired();
 
-                            b1.Property<string>("Name")
-                                .IsRequired();
+                        b1
+                            .ToJson("Principles")
+                            .HasColumnType("TEXT");
+                    });
 
-                            b1.Property<string>("Role")
-                                .IsRequired();
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "Skills", "Portfolio.Core.Entities.SiteProfile.Skills#SkillGroup", b1 =>
+                    {
+                        b1.Property<string>("Items")
+                            .IsRequired();
 
-                            b1.HasKey("ProjectId", "__synthesizedOrdinal");
+                        b1.Property<string>("Name")
+                            .IsRequired();
 
-                            b1.ToTable("Projects");
+                        b1
+                            .ToJson("Skills")
+                            .HasColumnType("TEXT");
+                    });
 
-                            b1
-                                .ToJson("Layers")
-                                .HasColumnType("TEXT");
+                b.ComplexCollection(typeof(List<Dictionary<string, object>>), "WorkLog", "Portfolio.Core.Entities.SiteProfile.WorkLog#LogEntry", b1 =>
+                    {
+                        b1.Property<DateOnly>("Date");
 
-                            b1.WithOwner()
-                                .HasForeignKey("ProjectId");
-                        });
+                        b1.Property<string>("Text")
+                            .IsRequired();
 
-                    b.Navigation("Highlights");
+                        b1
+                            .ToJson("WorkLog")
+                            .HasColumnType("TEXT");
+                    });
 
-                    b.Navigation("Layers");
-                });
+                b.HasKey("Id");
 
-            modelBuilder.Entity("Portfolio.Core.Entities.ProjectImage", b =>
-                {
-                    b.HasOne("Portfolio.Core.Entities.Project", null)
-                        .WithMany("Images")
-                        .HasForeignKey("ProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.ToTable("Profiles", t =>
+                    {
+                        t.HasCheckConstraint("CK_Profiles_SingleRow", "\"Id\" = 1");
+                    });
+            });
 
-            modelBuilder.Entity("Portfolio.Core.Entities.SiteProfile", b =>
-                {
-                    b.OwnsMany("Portfolio.Core.Entities.EducationItem", "Education", b1 =>
-                        {
-                            b1.Property<int>("SiteProfileId");
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+            {
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
 
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+            {
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
 
-                            b1.Property<string>("Details")
-                                .IsRequired();
+        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+            {
+                b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
 
-                            b1.Property<string>("Title")
-                                .IsRequired();
+        modelBuilder.Entity("Portfolio.Core.Entities.ProjectImage", b =>
+            {
+                b.HasOne("Portfolio.Core.Entities.Project", null)
+                    .WithMany("Images")
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
 
-                            b1.HasKey("SiteProfileId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Profiles");
-
-                            b1
-                                .ToJson("Education")
-                                .HasColumnType("TEXT");
-
-                            b1.WithOwner()
-                                .HasForeignKey("SiteProfileId");
-                        });
-
-                    b.OwnsMany("Portfolio.Core.Entities.LanguageItem", "Languages", b1 =>
-                        {
-                            b1.Property<int>("SiteProfileId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
-
-                            b1.Property<string>("Details");
-
-                            b1.Property<string>("Level")
-                                .IsRequired();
-
-                            b1.Property<string>("Name")
-                                .IsRequired();
-
-                            b1.HasKey("SiteProfileId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Profiles");
-
-                            b1
-                                .ToJson("Languages")
-                                .HasColumnType("TEXT");
-
-                            b1.WithOwner()
-                                .HasForeignKey("SiteProfileId");
-                        });
-
-                    b.OwnsMany("Portfolio.Core.Entities.LogEntry", "WorkLog", b1 =>
-                        {
-                            b1.Property<int>("SiteProfileId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
-
-                            b1.Property<DateOnly>("Date");
-
-                            b1.Property<string>("Text")
-                                .IsRequired();
-
-                            b1.HasKey("SiteProfileId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Profiles");
-
-                            b1
-                                .ToJson("WorkLog")
-                                .HasColumnType("TEXT");
-
-                            b1.WithOwner()
-                                .HasForeignKey("SiteProfileId");
-                        });
-
-                    b.OwnsMany("Portfolio.Core.Entities.Principle", "Principles", b1 =>
-                        {
-                            b1.Property<int>("SiteProfileId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
-
-                            b1.Property<string>("Text")
-                                .IsRequired();
-
-                            b1.Property<string>("Title")
-                                .IsRequired();
-
-                            b1.HasKey("SiteProfileId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Profiles");
-
-                            b1
-                                .ToJson("Principles")
-                                .HasColumnType("TEXT");
-
-                            b1.WithOwner()
-                                .HasForeignKey("SiteProfileId");
-                        });
-
-                    b.OwnsMany("Portfolio.Core.Entities.SkillGroup", "Skills", b1 =>
-                        {
-                            b1.Property<int>("SiteProfileId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAddOrUpdate();
-
-                            b1.Property<string>("Items")
-                                .IsRequired();
-
-                            b1.Property<string>("Name")
-                                .IsRequired();
-
-                            b1.HasKey("SiteProfileId", "__synthesizedOrdinal");
-
-                            b1.ToTable("Profiles");
-
-                            b1
-                                .ToJson("Skills")
-                                .HasColumnType("TEXT");
-
-                            b1.WithOwner()
-                                .HasForeignKey("SiteProfileId");
-                        });
-
-                    b.Navigation("Education");
-
-                    b.Navigation("Languages");
-
-                    b.Navigation("Principles");
-
-                    b.Navigation("Skills");
-
-                    b.Navigation("WorkLog");
-                });
-
-            modelBuilder.Entity("Portfolio.Core.Entities.Project", b =>
-                {
-                    b.Navigation("Images");
-                });
+        modelBuilder.Entity("Portfolio.Core.Entities.Project", b =>
+            {
+                b.Navigation("Images");
+            });
 #pragma warning restore 612, 618
-        }
     }
 }

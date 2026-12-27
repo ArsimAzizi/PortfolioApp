@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import { useSite } from '../api/queries'
+import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
+import { SkipLink } from '../components/SkipLink'
 import { usePage } from '../hooks/usePage'
 
 export function NotFoundPage() {
@@ -9,8 +11,9 @@ export function NotFoundPage() {
 
   return (
     <>
+      <SkipLink />
       {site && <Header site={site} tone="light" />}
-      <main className="container lone-page">
+      <main className="container lone-page" id="main">
         <h1>There is no page here</h1>
         <p>The address may be old or mistyped. These pages do exist:</p>
         <ul>
@@ -24,6 +27,7 @@ export function NotFoundPage() {
           ))}
         </ul>
       </main>
+      {site && <Footer site={site} />}
     </>
   )
 }

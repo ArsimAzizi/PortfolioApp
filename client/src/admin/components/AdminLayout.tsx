@@ -4,6 +4,7 @@ import { Link, NavLink } from 'react-router'
 import { change, forgetToken } from '../../api/client'
 import { queryClient, queryKeys, useStats } from '../../api/queries'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { SkipLink } from '../../components/SkipLink'
 
 export function AdminLayout({ email, children }: { email: string | null; children: ReactNode }) {
   const unread = useStats(30).data?.unreadMessages ?? 0
@@ -18,6 +19,7 @@ export function AdminLayout({ email, children }: { email: string | null; childre
 
   return (
     <div className="admin">
+      <SkipLink />
       <header className="admin-side">
         <Link className="admin-home" to="/">
           View the site
@@ -46,7 +48,7 @@ export function AdminLayout({ email, children }: { email: string | null; childre
           <ErrorMessage error={signOut.error} />
         </div>
       </header>
-      <main className="admin-main">{children}</main>
+      <main className="admin-main" id="main">{children}</main>
     </div>
   )
 }

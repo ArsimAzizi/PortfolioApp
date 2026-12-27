@@ -1,11 +1,12 @@
-import { useMutation } from '@tanstack/react-query'
 import { change, forgetToken } from '../../api/client'
 import { queryClient, queryKeys } from '../../api/queries'
+import { useForm } from '../../hooks/useForm'
 
-export function useSignIn(path: string, input: object) {
-  return useMutation({
-    mutationFn: () => change('POST', path, input),
-    onSuccess: async () => {
+export function useSignIn<Values extends object>(path: string, initial: Values) {
+  return useForm({
+    initial,
+    send: (values) => change('POST', path, values),
+    onSent: async () => {
       forgetToken()
       await queryClient.invalidateQueries({ queryKey: queryKeys.session })
     },

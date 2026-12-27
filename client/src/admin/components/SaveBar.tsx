@@ -1,5 +1,6 @@
 import { ApiError } from '../../api/client'
 import { SubmitButton } from '../../components/SubmitButton'
+import { SmallButton } from './SmallButton'
 
 type SaveBarProps = {
   label: string
@@ -19,9 +20,9 @@ export function SaveBar({ label, isDirty, save, onReload }: SaveBarProps) {
         {statusText(isDirty, save)}
       </p>
       {isConflict && (
-        <button type="button" className="small-button" onClick={onReload}>
+        <SmallButton onClick={onReload}>
           Reload and lose my changes
-        </button>
+        </SmallButton>
       )}
     </div>
   )

@@ -8,8 +8,9 @@ import { CountTable } from '../components/CountTable'
 import { DayChart } from '../components/DayChart'
 import { PageTitle } from '../components/PageTitle'
 import { QueryStatus } from '../components/QueryStatus'
+import { SegmentedControl } from '../components/SegmentedControl'
 
-const periods = [7, 30, 90]
+const periods = [7, 30, 90].map((days) => ({ value: days, label: `${days} days` }))
 
 export function OverviewPage() {
   const [days, setDays] = useState(30)
@@ -18,16 +19,7 @@ export function OverviewPage() {
   return (
     <>
       <PageTitle title="Overview">
-        <label>
-          Show{' '}
-          <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
-            {periods.map((period) => (
-              <option key={period} value={period}>
-                last {period} days
-              </option>
-            ))}
-          </select>
-        </label>
+        <SegmentedControl label="Period" options={periods} value={days} onChange={setDays} />
       </PageTitle>
       <QueryStatus query={stats} />
       {stats.data && (

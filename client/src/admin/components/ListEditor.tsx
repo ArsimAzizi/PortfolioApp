@@ -2,8 +2,9 @@ import type { FieldErrors } from '../../api/client'
 import { TextField } from '../../components/TextField'
 import { moveItem } from '../../lib/moveItem'
 import { MoveButtons } from './MoveButtons'
+import { SmallButton } from './SmallButton'
 
-type ListColumn<T> = { name: keyof T & string; label: string; rows?: number; type?: 'text' | 'date' }
+export type ListColumn<T> = { name: keyof T & string; label: string; rows?: number; type?: 'text' | 'date' }
 
 type ListEditorProps<T> = {
   title: string
@@ -54,22 +55,20 @@ export function ListEditor<T extends Record<keyof T, string | null>>({
                 count={items.length}
                 onMove={(from, to) => onChange(moveItem(items, from, to))}
               >
-                <button
-                  type="button"
-                  className="small-button"
+                <SmallButton
                   aria-label={`Remove ${itemName} ${index + 1}`}
                   onClick={() => onChange(items.filter((_, i) => i !== index))}
                 >
                   Remove
-                </button>
+                </SmallButton>
               </MoveButtons>
             </li>
           ))}
         </ol>
         {errors[path] && <p className="field-error">{errors[path]}</p>}
-        <button type="button" className="small-button" onClick={() => onChange([...items, emptyItem])}>
+        <SmallButton onClick={() => onChange([...items, emptyItem])}>
           Add {itemName}
-        </button>
+        </SmallButton>
       </fieldset>
     </section>
   )

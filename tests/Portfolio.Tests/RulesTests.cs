@@ -36,10 +36,10 @@ public class RulesTests
     [Fact]
     public void The_size_is_read_from_the_bytes_of_every_picture_type()
     {
-        Assert.Equal(new ImageInfo(".png", "image/png", 3, 2), ImageInfo.Read(Pictures.Png));
-        Assert.Equal(new ImageInfo(".jpg", "image/jpeg", 3, 2), ImageInfo.Read(Pictures.Jpeg));
-        Assert.Equal(new ImageInfo(".webp", "image/webp", 3, 2), ImageInfo.Read(Pictures.WebPLossy));
-        Assert.Equal(new ImageInfo(".webp", "image/webp", 3, 2), ImageInfo.Read(Pictures.WebPLossless));
+        Assert.Equal(new ImageInfo(".png", 3, 2), ImageInfo.Read(Pictures.Png));
+        Assert.Equal(new ImageInfo(".jpg", 3, 2), ImageInfo.Read(Pictures.Jpeg));
+        Assert.Equal(new ImageInfo(".webp", 3, 2), ImageInfo.Read(Pictures.WebPLossy));
+        Assert.Equal(new ImageInfo(".webp", 3, 2), ImageInfo.Read(Pictures.WebPLossless));
     }
 
     [Fact]

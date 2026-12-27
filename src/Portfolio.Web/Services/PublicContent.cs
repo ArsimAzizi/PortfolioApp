@@ -14,7 +14,7 @@ public class PublicContent(PortfolioDbContext db)
         var projects = await db.Projects.AsNoTracking()
             .Include(p => p.Images)
             .Where(p => p.IsPublished)
-            .OrderBy(p => p.SortOrder).ThenBy(p => p.Id)
+            .InDisplayOrder()
             .ToListAsync(cancellation);
 
         return new SiteDto(
